@@ -4,6 +4,7 @@ import { getAuthors } from "../../../_services/authors";
 import { getBook, updateBook } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
 
+// Bentuk awal form edit buku.
 const initialForm = {
   title: "",
   description: "",
@@ -14,6 +15,7 @@ const initialForm = {
   cover_photo: null,
 };
 
+// Halaman admin untuk mengubah data buku yang sudah ada.
 export default function BookEdit() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -26,6 +28,7 @@ export default function BookEdit() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    // Mengambil detail buku, genre, dan author secara bersamaan.
     const fetchData = async () => {
       try {
         const [bookData, genresData, authorsData] = await Promise.all([
@@ -57,6 +60,7 @@ export default function BookEdit() {
     fetchData();
   }, [id]);
 
+  // Mengubah state form. Untuk input file, simpan file yang dipilih admin.
   const handleInputChange = (event) => {
     const { name, value, files } = event.target;
 
@@ -66,6 +70,7 @@ export default function BookEdit() {
     }));
   };
 
+  // Submit edit buku memakai FormData agar update cover tetap bisa dilakukan.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage("");
@@ -79,6 +84,7 @@ export default function BookEdit() {
     payload.append("genre_id", form.genre_id);
     payload.append("author_id", form.author_id);
 
+    // Jika admin tidak memilih cover baru, cover lama tetap dipakai backend.
     if (form.cover_photo) {
       payload.append("cover_photo", form.cover_photo);
     }

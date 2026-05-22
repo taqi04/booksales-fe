@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 1366px;
+      height: 768px;
+      overflow: hidden;
+      background: #0b1020;
+      color: #e5e7eb;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 34px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(45, 212, 191, .18), transparent 24%),
+        radial-gradient(circle at 8% 95%, rgba(79, 70, 229, .18), transparent 28%),
+        #0b1020;
+    }
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+      color: #f8fafc;
+    }
+    .path {
+      margin-top: 8px;
+      color: #93c5fd;
+      font-size: 16px;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+    .badge {
+      color: #99f6e4;
+      border: 1px solid rgba(153, 246, 228, .28);
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, .08);
+    }
+    .editor {
+      height: 644px;
+      border: 1px solid rgba(148, 163, 184, .22);
+      background: rgba(15, 23, 42, .96);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .34);
+      overflow: hidden;
+    }
+    .topbar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: #111827;
+      border-bottom: 1px solid rgba(148, 163, 184, .18);
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+    .red { background: #fb7185; }
+    .yellow { background: #f59e0b; }
+    .green { background: #2dd4bf; }
+    .file { margin-left: 10px; color: #cbd5e1; font-family: "Cascadia Code", Consolas, monospace; }
+    .code {
+      padding: 12px 0 18px;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 12.2px;
+      line-height: 1.16;
+      white-space: pre;
+    }
+    .row {
+      display: flex;
+      height: 14px;
+      line-height: 14px;
+    }
+    .ln {
+      width: 58px;
+      padding-right: 16px;
+      text-align: right;
+      color: #64748b;
+      user-select: none;
+      flex: 0 0 auto;
+    }
+    code {
+      color: #dbeafe;
+      flex: 1;
+      line-height: 14px;
+    }
+    .kw { color: #60a5fa; }
+    .str { color: #fca5a5; }
+    .comment { color: #86efac; }
+    .num { color: #fbbf24; }
+    .tag { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>Keranjang</h1>
+        <div class="path">src/pages/public/Cart/index.jsx</div>
+      </div>
+      <div class="badge">Source code BookSales</div>
+    </div>
+    <div class="editor">
+      <div class="topbar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="file">index.jsx</span>
+      </div>
+      <div class="code"><div class="row"><span class="ln">19</span><code> </code></div>
+<div class="row"><span class="ln">20</span><code><span class="comment">// Halaman keranjang membaca item dari localStorage dan checkout per buku.</span></code></div>
+<div class="row"><span class="ln">21</span><code>export default function Cart() {</code></div>
+<div class="row"><span class="ln">22</span><code>  const navigate = useNavigate();</code></div>
+<div class="row"><span class="ln">23</span><code>  const [items, setItems] = useState(() =&gt; getCartItems());</code></div>
+<div class="row"><span class="ln">24</span><code>  const [checkoutItemId, setCheckoutItemId] = useState(null);</code></div>
+<div class="row"><span class="ln">25</span><code>  const [errorMessage, setErrorMessage] = useState("");</code></div>
+<div class="row"><span class="ln">26</span><code> </code></div>
+<div class="row"><span class="ln">27</span><code>  useEffect(() =&gt; {</code></div>
+<div class="row"><span class="ln">28</span><code>    <span class="comment">// Sinkronkan item cart jika cart berubah dari tab lain atau event cart-change.</span></code></div>
+<div class="row"><span class="ln">29</span><code>    const syncCart = () =&gt; setItems(getCartItems());</code></div>
+<div class="row"><span class="ln">30</span><code> </code></div>
+<div class="row"><span class="ln">31</span><code>    window.addEventListener("storage", syncCart);</code></div>
+<div class="row"><span class="ln">32</span><code>    window.addEventListener("cart-change", syncCart);</code></div>
+<div class="row"><span class="ln">33</span><code> </code></div>
+<div class="row"><span class="ln">34</span><code>    return () =&gt; {</code></div>
+<div class="row"><span class="ln">35</span><code>      window.removeEventListener("storage", syncCart);</code></div>
+<div class="row"><span class="ln">36</span><code>      window.removeEventListener("cart-change", syncCart);</code></div>
+<div class="row"><span class="ln">37</span><code>    };</code></div>
+<div class="row"><span class="ln">38</span><code>  }, []);</code></div>
+<div class="row"><span class="ln">39</span><code> </code></div>
+<div class="row"><span class="ln">40</span><code>  <span class="comment">// Menghitung total seluruh item di keranjang.</span></code></div>
+<div class="row"><span class="ln">41</span><code>  const total = useMemo(() =&gt; getCartTotal(items), [items]);</code></div>
+<div class="row"><span class="ln">42</span><code> </code></div>
+<div class="row"><span class="ln">43</span><code>  <span class="comment">// Mengubah quantity item dan menyimpan ulang ke localStorage.</span></code></div>
+<div class="row"><span class="ln">44</span><code>  const handleQuantityChange = (bookId, quantity) =&gt; {</code></div>
+<div class="row"><span class="ln">45</span><code>    setItems(updateCartItemQuantity(bookId, quantity));</code></div>
+<div class="row"><span class="ln">46</span><code>  };</code></div>
+<div class="row"><span class="ln">47</span><code> </code></div>
+<div class="row"><span class="ln">48</span><code>  <span class="comment">// Menghapus item dari keranjang.</span></code></div>
+<div class="row"><span class="ln">49</span><code>  const handleRemove = (bookId) =&gt; {</code></div>
+<div class="row"><span class="ln">50</span><code>    setItems(removeCartItem(bookId));</code></div>
+<div class="row"><span class="ln">51</span><code>  };</code></div>
+<div class="row"><span class="ln">52</span><code> </code></div>
+<div class="row"><span class="ln">53</span><code>  <span class="comment">// Membuat transaksi dari item cart, lalu redirect ke Midtrans.</span></code></div>
+<div class="row"><span class="ln">54</span><code>  const handleCheckout = async (item) =&gt; {</code></div>
+<div class="row"><span class="ln">55</span><code>    const token = localStorage.getItem("token");</code></div>
+<div class="row"><span class="ln">56</span><code> </code></div>
+<div class="row"><span class="ln">57</span><code>    <span class="comment">// Jika belum login, user diarahkan dulu ke halaman login.</span></code></div>
+<div class="row"><span class="ln">58</span><code>    if (!token) {</code></div>
+<div class="row"><span class="ln">59</span><code>      navigate("/login");</code></div>
+<div class="row"><span class="ln">60</span><code>      return;</code></div>
+<div class="row"><span class="ln">61</span><code>    }</code></div>
+<div class="row"><span class="ln">62</span><code> </code></div>
+<div class="row"><span class="ln">63</span><code>    try {</code></div>
+<div class="row"><span class="ln">64</span><code>      setCheckoutItemId(item.id);</code></div>
+<div class="row"><span class="ln">65</span><code>      setErrorMessage("");</code></div>
+<div class="row"><span class="ln">66</span><code> </code></div>
+<div class="row"><span class="ln">67</span><code>      const response = await createTransaction({</code></div>
+<div class="row"><span class="ln">68</span><code>        book_id: item.id,</code></div>
+<div class="row"><span class="ln">69</span><code>        quantity: item.quantity,</code></div>
+<div class="row"><span class="ln">70</span><code>      });</code></div>
+<div class="row"><span class="ln">71</span><code> </code></div>
+<div class="row"><span class="ln">72</span><code>      const redirectUrl = response.data?.midtrans_redirect_url;</code></div>
+<div class="row"><span class="ln">73</span><code> </code></div>
+<div class="row"><span class="ln">74</span><code>      if (redirectUrl) {</code></div>
+<div class="row"><span class="ln">75</span><code>        removeCartItem(item.id);</code></div>
+<div class="row"><span class="ln">76</span><code>        window.location.assign(redirectUrl);</code></div>
+<div class="row"><span class="ln">77</span><code>        return;</code></div>
+<div class="row"><span class="ln">78</span><code>      }</code></div>
+<div class="row"><span class="ln">79</span><code> </code></div>
+<div class="row"><span class="ln">80</span><code>      setErrorMessage(response.message ?? "Transaksi dibuat, tapi redirect pembayaran belum tersedia.");</code></div>
+<div class="row"><span class="ln">81</span><code>    } catch (error) {</code></div>
+<div class="row"><span class="ln">82</span><code>      const message = error.response?.data?.message ?? "Gagal membuat transaksi.";</code></div></div>
+    </div>
+  </div>
+</body>
+</html>

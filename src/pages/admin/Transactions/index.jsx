@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getTransactions } from "../../../_services/transactions";
 
+// Helper untuk menampilkan total transaksi dalam format Rupiah.
 const formatCurrency = (value) => {
   const numberValue = Number(value);
 
@@ -15,6 +16,7 @@ const formatCurrency = (value) => {
   }).format(numberValue);
 };
 
+// Menentukan warna badge berdasarkan status pembayaran.
 const statusClassName = (status) => {
   if (status === "paid") return "bg-green-100 text-green-700";
   if (status === "failed") return "bg-red-100 text-red-700";
@@ -24,12 +26,14 @@ const statusClassName = (status) => {
   return "bg-gray-100 text-gray-700";
 };
 
+// Halaman admin/transactions menampilkan order dan status pembayaran Midtrans.
 export default function AdminTransactions() {
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
+    // Mengambil semua transaksi dari backend admin.
     const fetchTransactions = async () => {
       try {
         setErrorMessage("");

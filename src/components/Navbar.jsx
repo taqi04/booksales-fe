@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
+// Mengambil data user yang sebelumnya disimpan saat login.
+// Dibuat try-catch supaya aplikasi tidak error kalau isi localStorage rusak/kosong.
 const getStoredUser = () => {
   try {
     return JSON.parse(localStorage.getItem("user") ?? "{}");
@@ -12,24 +14,38 @@ const getStoredUser = () => {
 
 export default function Navbar() {
   const navigate = useNavigate();
+
+  // Token dipakai untuk mengecek apakah user sudah login atau belum.
   const [token, setToken] = useState(() => localStorage.getItem("token"));
+
+  // Data user dipakai untuk menampilkan avatar/profile sederhana di navbar.
   const [user, setUser] = useState(getStoredUser);
 
+  // Role menentukan menu khusus apa yang boleh tampil, misalnya menu "Pesan Saya" untuk customer.
+  const role = String(localStorage.getItem("role") ?? user.role ?? "").toLowerCase();
+
   useEffect(() => {
+    // Menyamakan state navbar dengan localStorage.
+    // Ini berguna setelah login/logout agar navbar langsung berubah tanpa refresh manual.
     const syncAuth = () => {
       setToken(localStorage.getItem("token"));
       setUser(getStoredUser());
     };
 
+    // Event "storage" berjalan saat localStorage berubah dari tab lain.
     window.addEventListener("storage", syncAuth);
+
+    // Event custom "auth-change" bisa dipanggil dari halaman login/logout di tab yang sama.
     window.addEventListener("auth-change", syncAuth);
 
+    // Membersihkan event listener saat component navbar dilepas dari halaman.
     return () => {
       window.removeEventListener("storage", syncAuth);
       window.removeEventListener("auth-change", syncAuth);
     };
   }, []);
 
+  // Logout menghapus data auth dari localStorage lalu mengarahkan user ke halaman home.
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -39,62 +55,91 @@ export default function Navbar() {
     navigate("/");
   };
 
+  // Membuat avatar bulat dari huruf pertama nama/email user.
   const avatarInitial = (user.name ?? user.email ?? "U").charAt(0).toUpperCase();
+
+  // NavLink memberi isActive otomatis.
+  // Kalau link sedang aktif, warnanya dibuat indigo.
+  const navLinkClassName = ({ isActive }) =>
+    `text-sm font-semibold transition ${
+      isActive
+        ? "text-indigo-700"
+        : "text-gray-700 hover:text-indigo-700 dark:text-gray-400 dark:hover:text-white"
+    }`;
 
   return (
     <>
       <header>
         <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
           <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-4">
+            {/* Logo/brand yang mengarah ke halaman home. */}
             <Link to="/" className="flex items-center">
-              <img
-                src="https://flowbite.com/docs/images/logo.svg"
-                className="mr-3 h-6 sm:h-9"
-                alt="Flowbite Logo"
-              />
+              <span className="mr-3 flex h-9 w-9 items-center justify-center rounded-lg bg-gray-950 text-sm font-bold text-white">
+                B
+              </span>
               <span className="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
-                Flowbite
+                Taqi's Book
               </span>
             </Link>
 
             <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-3">
+              {/* Menu navigasi utama untuk halaman public/customer. */}
               <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
                 <li>
-                  <Link
+                  <NavLink
                     to="/"
-                    className="text-indigo-700 hover:text-indigo-800 dark:text-white dark:hover:text-indigo-300"
-                    aria-current="page"
+                    className={navLinkClassName}
                   >
                     Home
-                  </Link>
+                  </NavLink>
                 </li>
                 <li>
-                  <Link
+                  <NavLink
                     to="/books"
-                    className="text-gray-700 hover:text-indigo-700 dark:text-gray-400 dark:hover:text-white"
+                    className={navLinkClassName}
                   >
-                    Buku Terlaris
-                  </Link>
+                    Katalog Buku
+                  </NavLink>
                 </li>
                 <li>
-                  <Link
+                  <NavLink
                     to="/genres"
-                    className="text-gray-700 hover:text-indigo-700 dark:text-gray-400 dark:hover:text-white"
+                    className={navLinkClassName}
                   >
-                    Blog
-                  </Link>
+                    Genre
+                  </NavLink>
                 </li>
                 <li>
-                  <Link
-                    to="/genres"
-                    className="text-gray-700 hover:text-indigo-700 dark:text-gray-400 dark:hover:text-white"
+                  <NavLink
+                    to="/about"
+                    className={navLinkClassName}
                   >
-                    Layanan
-                  </Link>
+                    About
+                  </NavLink>
                 </li>
+                <li>
+                  <NavLink
+                    to="/contact"
+                    className={navLinkClassName}
+                  >
+                    Contact
+                  </NavLink>
+                </li>
+                {/* Menu ini hanya muncul jika user sudah login sebagai customer. */}
+                {token && role === "customer" && (
+                  <li>
+                    <NavLink
+                      to="/messages"
+                      className={navLinkClassName}
+                    >
+                      Pesan Saya
+                    </NavLink>
+                  </li>
+                )}
               </ul>
 
               <div className="flex items-center gap-3">
+                {/* Jika sudah login, tampilkan avatar dan tombol logout. */}
                 {token ? (
                   <>
                     <div
@@ -112,6 +157,7 @@ export default function Navbar() {
                     </button>
                   </>
                 ) : (
+                  // Jika belum login, tampilkan tombol Masuk dan Bergabung.
                   <>
                     <Link
                       to="/login"

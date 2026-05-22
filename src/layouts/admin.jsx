@@ -1,9 +1,33 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
 
+// Mengambil data user login dari localStorage untuk ditampilkan di navbar admin.
+const getStoredUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("user") ?? "{}");
+  } catch {
+    return {};
+  }
+};
+
+// Layout admin membungkus semua halaman /admin.
+// Di sini akses admin dicek sebelum halaman dashboard ditampilkan.
 export default function AdminLayout() {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("user") ?? "{}");
+  const user = getStoredUser();
+  const token = localStorage.getItem("token");
+  const role = String(localStorage.getItem("role") ?? user.role ?? "").toLowerCase();
 
+  // Jika belum login, arahkan ke halaman login.
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Jika login tetapi bukan admin, kembalikan ke halaman public.
+  if (role !== "admin") {
+    return <Navigate to="/" replace />;
+  }
+
+  // Logout admin menghapus data auth dan kembali ke login.
   const handleSignOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -11,6 +35,7 @@ export default function AdminLayout() {
     navigate("/login");
   };
 
+  // Class NavLink berubah ketika route sedang aktif.
   const navClassName = ({ isActive }) =>
     `flex items-center p-2 text-base font-medium rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 group ${
       isActive ? "bg-gray-100 text-indigo-700 dark:bg-gray-700 dark:text-white" : "text-gray-900 dark:text-white"
@@ -139,7 +164,7 @@ export default function AdminLayout() {
           </div>
         </nav>
 
-        {/* <!-- Sidebar --> */}
+        {/* Sidebar admin berisi menu pengelolaan data. */}
 
         <aside
           className="fixed top-0 left-0 z-40 w-64 h-screen pt-14 transition-transform -translate-x-full bg-white border-r border-gray-200 md:translate-x-0 dark:bg-gray-800 dark:border-gray-700"
@@ -261,6 +286,21 @@ export default function AdminLayout() {
                 </NavLink>
               </li>
               <li>
+                <NavLink to="/admin/contact-messages" className={navClassName}>
+                  <svg
+                    aria-hidden="true"
+                    className="flex-shrink-0 w-6 h-6 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M2.94 6.34A2 2 0 014.72 5h10.56a2 2 0 011.78 1.34L10 10.52 2.94 6.34z" />
+                    <path d="M18 8.12l-7.49 4.43a1 1 0 01-1.02 0L2 8.12V14a2 2 0 002 2h12a2 2 0 002-2V8.12z" />
+                  </svg>
+                  <span className="ml-3">Contact</span>
+                </NavLink>
+              </li>
+              <li>
                 <Link
                   to="/"
                   className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
@@ -287,6 +327,7 @@ export default function AdminLayout() {
 
         <main className="p-4 md:ml-64 h-auto pt-20">
           <div className="border-2 border-dashed rounded-lg border-gray-300 dark:border-gray-600 h-auto px-4 pt-4 pb-6">
+            {/* Outlet adalah tempat halaman admin aktif dirender. */}
             <Outlet />
           </div>
         </main>

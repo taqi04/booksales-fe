@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import BookCover from "../../../components/BookCover";
 import { deleteBook, getBooks } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
 
-const API_URL = "http://127.0.0.1:8000";
-
-const BOOK_COVER_FALLBACKS = {
-  bumi: "https://books.google.com/books/content?id=BsU8DwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-  "laskar pelangi": "https://books.google.com/books/content?id=S0ZNe2iqM54C&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-  "bumi manusia": "https://books.google.com/books/content?id=lxoTAAAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-  supernova: "https://books.google.com/books/content?id=Fs2yzwEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-};
-
+// Helper untuk menampilkan harga buku dalam format Rupiah.
 const formatCurrency = (value) => {
   const numberValue = Number(value);
 
@@ -26,25 +19,7 @@ const formatCurrency = (value) => {
   }).format(numberValue);
 };
 
-const getBookCoverUrl = (cover) => {
-  if (!cover) return "";
-  const coverPath = String(cover);
-
-  if (coverPath.startsWith("http")) return coverPath;
-  if (coverPath.startsWith("/")) return `${API_URL}${coverPath}`;
-
-  return `${API_URL}/storage/books/${coverPath}`;
-};
-
-const getFallbackCoverUrl = (title) => {
-  const normalizedTitle = String(title ?? "").toLowerCase();
-  const fallbackKey = Object.keys(BOOK_COVER_FALLBACKS).find((key) =>
-    normalizedTitle.includes(key)
-  );
-
-  return fallbackKey ? BOOK_COVER_FALLBACKS[fallbackKey] : "";
-};
-
+// Halaman admin untuk melihat list buku dan menghapus buku.
 export default function AdminBooks() {
   const [books, setBooks] = useState([]);
   const [genres, setGenres] = useState([]);
@@ -53,6 +28,7 @@ export default function AdminBooks() {
   const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
+    // Mengambil buku dan genre untuk tabel admin.
     const fetchData = async () => {
       try {
         setErrorMessage("");
@@ -76,11 +52,13 @@ export default function AdminBooks() {
     fetchData()
   }, [])
 
+  // Lookup id genre ke nama genre agar tabel tetap bisa menampilkan genre.
   const genreNames = genres.reduce((names, genre) => {
     names[genre.id] = genre.name;
     return names;
   }, {});
 
+  // Menghapus buku setelah admin melakukan konfirmasi.
   const handleDeleteBook = async (book) => {
     const bookTitle = book.title ?? "buku ini";
     const isConfirmed = window.confirm(`Hapus ${bookTitle}?`);
@@ -198,9 +176,6 @@ export default function AdminBooks() {
                     </tr>
                   ) : books.length > 0 ? (
                     books.map((book, index) => {
-                      const coverUrl = getBookCoverUrl(book.cover_url ?? book.cover_photo ?? book.cover);
-                      const fallbackCoverUrl = getFallbackCoverUrl(book.title);
-                      const imageUrl = coverUrl || fallbackCoverUrl;
                       const bookKey = book.id ?? book.slug ?? index;
 
                       return (
@@ -214,23 +189,15 @@ export default function AdminBooks() {
                           <td className="px-4 py-3">{formatCurrency(book.price)}</td>
                           <td className="px-4 py-3">{book.stock ?? book.stok ?? "-"}</td>
                           <td className="px-4 py-3">
-                            {imageUrl ? (
-                              <img
-                                src={imageUrl}
-                                alt={book.title ?? "Cover buku"}
+                            <div className="h-14 w-10 overflow-hidden rounded bg-gray-100">
+                              <BookCover
+                                author={book.author?.name ?? book.author_name}
                                 className="h-14 w-10 rounded object-cover"
-                                onError={(event) => {
-                                  if (fallbackCoverUrl && event.currentTarget.src !== fallbackCoverUrl) {
-                                    event.currentTarget.src = fallbackCoverUrl;
-                                    return;
-                                  }
-
-                                  event.currentTarget.style.display = "none";
-                                }}
+                                cover={book.cover_url ?? book.cover_photo ?? book.cover}
+                                fallbackClassName="flex h-14 w-10 items-center justify-center bg-gray-100 text-[8px] font-semibold text-gray-500"
+                                title={book.title}
                               />
-                            ) : (
-                              "-"
-                            )}
+                            </div>
                           </td>
                           <td className="px-4 py-3">
                             {book.genre?.name ?? book.genre_name ?? genreNames[book.genre_id] ?? "-"}

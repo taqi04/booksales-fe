@@ -2,17 +2,21 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../_services/auth";
 
+// Halaman login untuk customer maupun admin.
 export default function Login() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Mengubah state form sesuai input yang sedang diketik user.
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((currentForm) => ({ ...currentForm, [name]: value }));
   };
 
+  // Mengirim email/password ke backend.
+  // Jika sukses, token, user, dan role disimpan agar halaman lain tahu user sudah login.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage("");
@@ -23,8 +27,10 @@ export default function Login() {
       localStorage.setItem("token", response.token);
       localStorage.setItem("user", JSON.stringify(response.user));
       localStorage.setItem("role", response.role);
+      // Memberi tahu Navbar agar langsung berubah tanpa refresh.
       window.dispatchEvent(new Event("auth-change"));
 
+      // Admin diarahkan ke dashboard, customer diarahkan ke home.
       navigate(response.role === "admin" ? "/admin" : "/");
     } catch (error) {
       setErrorMessage(error.response?.data?.message ?? "Login gagal.");

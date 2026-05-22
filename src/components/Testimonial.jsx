@@ -1,45 +1,77 @@
+import { Link } from "react-router-dom";
+
+// Step ini menjelaskan alur belanja customer di landing page.
+const steps = [
+  {
+    label: "01",
+    title: "Temukan buku yang pas",
+    description: "Mulai dari genre, stok, harga, dan penulis tanpa perlu menebak-nebak.",
+  },
+  {
+    label: "02",
+    title: "Atur jumlah pembelian",
+    description: "Masuk ke detail buku, pilih jumlah yang kamu mau, lalu simpan ke keranjang.",
+  },
+  {
+    label: "03",
+    title: "Checkout saat sudah yakin",
+    description: "Keranjang menahan pilihanmu sampai kamu siap lanjut ke pembayaran.",
+  },
+];
+
+// Section ini bukan testimonial asli, tapi penjelasan alur belanja yang mudah dipahami user.
 export default function Testimonial() {
   return (
-    <>
-      <section className="bg-white dark:bg-gray-900">
-        <div className="max-w-screen-xl px-4 py-8 mx-auto text-center lg:py-16 lg:px-6">
-          <figure className="max-w-screen-md mx-auto">
-            <svg
-              className="h-12 mx-auto mb-3 text-gray-400 dark:text-gray-600"
-              viewBox="0 0 24 27"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M14.017 18L14.017 10.609C14.017 4.905 17.748 1.039 23 0L23.995 2.151C21.563 3.068 20 5.789 20 8H24V18H14.017ZM0 18V10.609C0 4.905 3.748 1.038 9 0L9.996 2.151C7.563 3.068 6 5.789 6 8H9.983L9.983 18L0 18Z"
-                fill="currentColor"
-              />
-            </svg>
-            <blockquote>
-              <p className="text-2xl font-medium text-gray-900 dark:text-white">
-                "Flowbite is just awesome. It contains tons of predesigned
-                components and pages starting from login screen to complex
-                dashboard. Perfect choice for your next SaaS application."
-              </p>
-            </blockquote>
-            <figcaption className="flex items-center justify-center mt-6 space-x-3">
-              <img
-                className="w-6 h-6 rounded-full"
-                src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gouch.png"
-                alt="profile picture"
-              />
-              <div className="flex items-center divide-x-2 divide-gray-500 dark:divide-gray-700">
-                <div className="pr-3 font-medium text-gray-900 dark:text-white">
-                  Micheal Gough
+    <section className="bg-white py-16 dark:bg-gray-900">
+      <div className="mx-auto max-w-screen-xl px-4 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase text-indigo-700">Alur belanja baru</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-gray-950 dark:text-white md:text-5xl">
+              Pilih bukunya pelan-pelan, checkout-nya tetap cepat.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-gray-600 dark:text-gray-400">
+              BookSales sekarang dibuat seperti toko buku yang nyaman: lihat isi
+              buku dulu, tentukan jumlah, simpan pilihan, baru bayar ketika sudah
+              yakin.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/books"
+                className="rounded-lg bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+              >
+                Mulai dari katalog
+              </Link>
+              <Link
+                to="/cart"
+                className="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 transition hover:border-indigo-300 hover:text-indigo-700"
+              >
+                Lihat keranjang
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3 lg:gap-5">
+            {steps.map((item, index) => (
+              <article
+                key={item.title}
+                className="animate-fade-up rounded-2xl border border-gray-200 bg-[#faf8f3] p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
+                style={{ animationDelay: `${index * 120}ms` }}
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-950 text-sm font-bold text-white">
+                  {item.label}
                 </div>
-                <div className="pl-3 text-sm font-light text-gray-500 dark:text-gray-400">
-                  CEO at Google
-                </div>
-              </div>
-            </figcaption>
-          </figure>
+                <h3 className="mt-6 text-lg font-semibold text-gray-950 dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

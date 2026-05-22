@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { createAuthor, deleteAuthor, getAuthors, updateAuthor } from "../../../_services/authors";
 
+// Form awal untuk tambah/edit author.
 const initialForm = { name: "", bio: "" };
 
+// Halaman admin untuk CRUD author.
 export default function AdminAuthors() {
   const [authors, setAuthors] = useState([]);
   const [form, setForm] = useState(initialForm);
@@ -11,6 +13,7 @@ export default function AdminAuthors() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Mengambil ulang data authors setelah create/update/delete.
   const loadAuthors = async () => {
     try {
       setErrorMessage("");
@@ -25,6 +28,7 @@ export default function AdminAuthors() {
   };
 
   useEffect(() => {
+    // Load pertama saat halaman authors dibuka.
     const fetchData = async () => {
       try {
         setErrorMessage("");
@@ -41,16 +45,19 @@ export default function AdminAuthors() {
     fetchData();
   }, []);
 
+  // Menyimpan input form author ke state.
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((currentForm) => ({ ...currentForm, [name]: value }));
   };
 
+  // Mengosongkan form dan keluar dari mode edit.
   const resetForm = () => {
     setForm(initialForm);
     setEditingId(null);
   };
 
+  // Jika editingId ada, submit akan update. Jika tidak ada, submit akan create.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
@@ -73,6 +80,7 @@ export default function AdminAuthors() {
     }
   };
 
+  // Mengisi form dengan data author yang dipilih agar bisa diedit.
   const handleEdit = (author) => {
     setEditingId(author.id);
     setForm({
@@ -81,6 +89,7 @@ export default function AdminAuthors() {
     });
   };
 
+  // Menghapus author setelah admin konfirmasi.
   const handleDelete = async (author) => {
     const isConfirmed = window.confirm(`Hapus author ${author.name}?`);
     if (!isConfirmed) return;

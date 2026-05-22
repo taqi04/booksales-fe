@@ -1,56 +1,29 @@
 import { Link } from "react-router-dom";
 
+// Footer public dibuat singkat agar tidak mengulang menu navbar terlalu banyak.
 export default function Footer() {
   return (
-    <>
-      <footer className="border-t-2 p-4 bg-white md:p-8 lg:p-10 dark:bg-gray-800">
-        <div className="mx-auto max-w-screen-xl text-center">
-          <ul className="flex flex-wrap justify-center items-center mb-6 text-gray-900 dark:text-white">
-            <li>
-              <Link to="/" className="mr-4 hover:underline md:mr-6 ">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/books" className="mr-4 hover:underline md:mr-6">
-                Premium
-              </Link>
-            </li>
-            <li>
-              <Link to="/genres" className="mr-4 hover:underline md:mr-6 ">
-                Campaigns
-              </Link>
-            </li>
-            <li>
-              <Link to="/genres" className="mr-4 hover:underline md:mr-6">
-                Blog
-              </Link>
-            </li>
-            <li>
-              <Link to="/books" className="mr-4 hover:underline md:mr-6">
-                Affiliate Program
-              </Link>
-            </li>
-            <li>
-              <Link to="/genres" className="mr-4 hover:underline md:mr-6">
-                FAQs
-              </Link>
-            </li>
-            <li>
-              <Link to="/login" className="mr-4 hover:underline md:mr-6">
-                Contact
-              </Link>
-            </li>
-          </ul>
-          <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">
-            ©{" "}
-            <Link to="/" className="hover:underline">
-              2025
-            </Link>
-            . All Rights Reserved.
-          </span>
+    <footer className="border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+      <div className="mx-auto flex max-w-screen-xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <div className="min-w-0">
+          <Link to="/" className="inline-flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-950 text-xs font-bold text-white">
+              B
+            </span>
+            <span className="text-base font-bold text-gray-950 dark:text-white">BookSales</span>
+          </Link>
+          <p className="mt-2 max-w-xl text-xs leading-5 text-gray-500 dark:text-gray-400">
+            Temukan buku, simpan pilihan ke keranjang, dan checkout saat sudah yakin.
+          </p>
         </div>
-      </footer>
-    </>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <span className="text-gray-500">Copyright 2026 BookSales.</span>
+          <Link to="/contact" className="font-semibold text-indigo-700 hover:text-indigo-900">
+            Bantuan
+          </Link>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { createGenre, deleteGenre, getGenres, updateGenre } from "../../../_services/genres";
 
-const initialForm = { name: "", description: "" };
+// Form awal untuk tambah/edit genre.
+const initialForm = { name: "", description: "", banner_image: "" };
 
+// Halaman admin untuk CRUD genre dan banner genre.
 export default function AdminGenres() {
   const [genres, setGenres] = useState([]);
   const [form, setForm] = useState(initialForm);
@@ -11,6 +13,7 @@ export default function AdminGenres() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Mengambil ulang genre setelah create/update/delete.
   const loadGenres = async () => {
     try {
       setErrorMessage("");
@@ -25,6 +28,7 @@ export default function AdminGenres() {
   };
 
   useEffect(() => {
+    // Load pertama saat halaman genres admin dibuka.
     const fetchData = async () => {
       try {
         setErrorMessage("");
@@ -41,16 +45,19 @@ export default function AdminGenres() {
     fetchData();
   }, []);
 
+  // Menyimpan input form genre ke state.
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((currentForm) => ({ ...currentForm, [name]: value }));
   };
 
+  // Mengembalikan form ke kondisi tambah data baru.
   const resetForm = () => {
     setForm(initialForm);
     setEditingId(null);
   };
 
+  // Submit form akan create atau update tergantung editingId.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
@@ -73,14 +80,17 @@ export default function AdminGenres() {
     }
   };
 
+  // Mengisi form dengan data genre yang ingin diedit.
   const handleEdit = (genre) => {
     setEditingId(genre.id);
     setForm({
       name: genre.name ?? "",
       description: genre.description ?? "",
+      banner_image: genre.banner_image ?? "",
     });
   };
 
+  // Menghapus genre setelah konfirmasi admin.
   const handleDelete = async (genre) => {
     const isConfirmed = window.confirm(`Hapus genre ${genre.name}?`);
     if (!isConfirmed) return;
@@ -134,6 +144,28 @@ export default function AdminGenres() {
               required
             />
           </div>
+          <div className="md:col-span-2">
+            <label htmlFor="banner_image" className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+              Banner Image URL
+            </label>
+            <input
+              id="banner_image"
+              name="banner_image"
+              value={form.banner_image}
+              onChange={handleChange}
+              placeholder="https://images.unsplash.com/..."
+              className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-indigo-600 focus:ring-indigo-600 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            />
+            {form.banner_image && (
+              <div className="mt-3 h-28 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                <img
+                  src={form.banner_image}
+                  alt="Preview banner genre"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 flex gap-2">
@@ -162,17 +194,29 @@ export default function AdminGenres() {
             <thead className="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400">
               <tr>
                 <th className="px-4 py-3">Name</th>
+                <th className="px-4 py-3">Banner</th>
                 <th className="px-4 py-3">Description</th>
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
-                <tr><td colSpan="3" className="px-4 py-6 text-center">Loading genres...</td></tr>
+                <tr><td colSpan="4" className="px-4 py-6 text-center">Loading genres...</td></tr>
               ) : genres.length > 0 ? (
                 genres.map((genre) => (
                   <tr key={genre.id} className="border-b dark:border-gray-700">
                     <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">{genre.name}</td>
+                    <td className="px-4 py-3">
+                      {genre.banner_image ? (
+                        <img
+                          src={genre.banner_image}
+                          alt={`Banner ${genre.name}`}
+                          className="h-12 w-24 rounded-lg object-cover"
+                        />
+                      ) : (
+                        <span className="text-xs text-gray-400">Fallback</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3">{genre.description}</td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
@@ -187,7 +231,7 @@ export default function AdminGenres() {
                   </tr>
                 ))
               ) : (
-                <tr><td colSpan="3" className="px-4 py-6 text-center">Data genre belum ada.</td></tr>
+                <tr><td colSpan="4" className="px-4 py-6 text-center">Data genre belum ada.</td></tr>
               )}
             </tbody>
           </table>

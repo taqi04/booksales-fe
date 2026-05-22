@@ -4,6 +4,7 @@ import { getAuthors } from "../../../_services/authors";
 import { createBook } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
 
+// Bentuk awal form tambah buku.
 const initialForm = {
   title: "",
   description: "",
@@ -14,6 +15,7 @@ const initialForm = {
   cover_photo: null,
 };
 
+// Halaman admin untuk menambahkan buku baru.
 export default function BookCreate() {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
@@ -24,6 +26,7 @@ export default function BookCreate() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    // Mengambil pilihan genre dan author untuk dropdown form.
     const fetchOptions = async () => {
       try {
         const [genresData, authorsData] = await Promise.all([
@@ -44,6 +47,7 @@ export default function BookCreate() {
     fetchOptions();
   }, []);
 
+  // Mengubah state form. Jika input berupa file, simpan file cover-nya.
   const handleInputChange = (event) => {
     const { name, value, files } = event.target;
 
@@ -53,6 +57,7 @@ export default function BookCreate() {
     }));
   };
 
+  // Mengubah data form menjadi FormData agar bisa mengirim file cover_photo.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage("");
@@ -66,6 +71,7 @@ export default function BookCreate() {
     payload.append("genre_id", form.genre_id);
     payload.append("author_id", form.author_id);
 
+    // File cover hanya dikirim kalau admin memilih file.
     if (form.cover_photo) {
       payload.append("cover_photo", form.cover_photo);
     }

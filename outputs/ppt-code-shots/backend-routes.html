@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 1366px;
+      height: 768px;
+      overflow: hidden;
+      background: #0b1020;
+      color: #e5e7eb;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 34px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(45, 212, 191, .18), transparent 24%),
+        radial-gradient(circle at 8% 95%, rgba(79, 70, 229, .18), transparent 28%),
+        #0b1020;
+    }
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+      color: #f8fafc;
+    }
+    .path {
+      margin-top: 8px;
+      color: #93c5fd;
+      font-size: 16px;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+    .badge {
+      color: #99f6e4;
+      border: 1px solid rgba(153, 246, 228, .28);
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, .08);
+    }
+    .editor {
+      height: 644px;
+      border: 1px solid rgba(148, 163, 184, .22);
+      background: rgba(15, 23, 42, .96);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .34);
+      overflow: hidden;
+    }
+    .topbar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: #111827;
+      border-bottom: 1px solid rgba(148, 163, 184, .18);
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+    .red { background: #fb7185; }
+    .yellow { background: #f59e0b; }
+    .green { background: #2dd4bf; }
+    .file { margin-left: 10px; color: #cbd5e1; font-family: "Cascadia Code", Consolas, monospace; }
+    .code {
+      padding: 12px 0 18px;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 12.2px;
+      line-height: 1.16;
+      white-space: pre;
+    }
+    .row {
+      display: flex;
+      height: 14px;
+      line-height: 14px;
+    }
+    .ln {
+      width: 58px;
+      padding-right: 16px;
+      text-align: right;
+      color: #64748b;
+      user-select: none;
+      flex: 0 0 auto;
+    }
+    code {
+      color: #dbeafe;
+      flex: 1;
+      line-height: 14px;
+    }
+    .kw { color: #60a5fa; }
+    .str { color: #fca5a5; }
+    .comment { color: #86efac; }
+    .num { color: #fbbf24; }
+    .tag { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>Backend API Routes</h1>
+        <div class="path">booksales-api/routes/api.php</div>
+      </div>
+      <div class="badge">Source code BookSales</div>
+    </div>
+    <div class="editor">
+      <div class="topbar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="file">api.php</span>
+      </div>
+      <div class="code"><div class="row"><span class="ln">17</span><code>use Illuminate\Support\Facades\Route;</code></div>
+<div class="row"><span class="ln">18</span><code> </code></div>
+<div class="row"><span class="ln">19</span><code><span class="comment">// AUTH</span></code></div>
+<div class="row"><span class="ln">20</span><code>Route::post('/register', [AuthController::class, 'register']);</code></div>
+<div class="row"><span class="ln">21</span><code>Route::post('/login', [AuthController::class, 'login']);</code></div>
+<div class="row"><span class="ln">22</span><code>Route::post('/logout', [AuthController::class, 'logout'])-&gt;middleware('auth:api');</code></div>
+<div class="row"><span class="ln">23</span><code>Route::post('/midtrans/notification', [TransactionController::class, 'notification']);</code></div>
+<div class="row"><span class="ln">24</span><code>Route::post('/contact-messages', [ContactMessageController::class, 'store']);</code></div>
+<div class="row"><span class="ln">25</span><code> </code></div>
+<div class="row"><span class="ln">26</span><code><span class="comment">// PUBLIC</span></code></div>
+<div class="row"><span class="ln">27</span><code>Route::get('books', [BookController::class, 'index']);</code></div>
+<div class="row"><span class="ln">28</span><code>Route::get('books/{book}', [BookController::class, 'show']);</code></div>
+<div class="row"><span class="ln">29</span><code>Route::get('authors', [AuthorController::class, 'index']);</code></div>
+<div class="row"><span class="ln">30</span><code>Route::get('authors/{author}', [AuthorController::class, 'show']);</code></div>
+<div class="row"><span class="ln">31</span><code>Route::get('genres', [GenreController::class, 'index']);</code></div>
+<div class="row"><span class="ln">32</span><code>Route::get('genres/{genre}', [GenreController::class, 'show']);</code></div>
+<div class="row"><span class="ln">33</span><code> </code></div>
+<div class="row"><span class="ln">34</span><code><span class="comment">// ================= ADMIN =================</span></code></div>
+<div class="row"><span class="ln">35</span><code> </code></div>
+<div class="row"><span class="ln">36</span><code>Route::middleware(['auth:api', 'role:admin'])-&gt;group(function () {</code></div>
+<div class="row"><span class="ln">37</span><code>    Route::get('admin/dashboard', [DashboardController::class, 'index']);</code></div>
+<div class="row"><span class="ln">38</span><code>    Route::get('users', [UserController::class, 'index']);</code></div>
+<div class="row"><span class="ln">39</span><code>    Route::get('contact-messages', [ContactMessageController::class, 'index']);</code></div>
+<div class="row"><span class="ln">40</span><code>    Route::put('contact-messages/{contactMessage}', [ContactMessageController::class, 'update']);</code></div>
+<div class="row"><span class="ln">41</span><code>    Route::post('contact-messages/{contactMessage}/replies', [ContactMessageController::class, 'reply']);</code></div>
+<div class="row"><span class="ln">42</span><code>    Route::delete('contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy']);</code></div>
+<div class="row"><span class="ln">43</span><code> </code></div>
+<div class="row"><span class="ln">44</span><code>    <span class="comment">// BOOKS</span></code></div>
+<div class="row"><span class="ln">45</span><code>    Route::post('books', [BookController::class, 'store']);</code></div>
+<div class="row"><span class="ln">46</span><code>    Route::put('books/{book}', [BookController::class, 'update']);</code></div>
+<div class="row"><span class="ln">47</span><code>    Route::delete('books/{book}', [BookController::class, 'destroy']);</code></div>
+<div class="row"><span class="ln">48</span><code> </code></div>
+<div class="row"><span class="ln">49</span><code>    <span class="comment">// AUTHORS</span></code></div>
+<div class="row"><span class="ln">50</span><code>    Route::post('authors', [AuthorController::class, 'store']);</code></div>
+<div class="row"><span class="ln">51</span><code>    Route::put('authors/{author}', [AuthorController::class, 'update']);</code></div>
+<div class="row"><span class="ln">52</span><code>    Route::delete('authors/{author}', [AuthorController::class, 'destroy']);</code></div>
+<div class="row"><span class="ln">53</span><code> </code></div>
+<div class="row"><span class="ln">54</span><code>    <span class="comment">// GENRES</span></code></div>
+<div class="row"><span class="ln">55</span><code>    Route::post('genres', [GenreController::class, 'store']);</code></div>
+<div class="row"><span class="ln">56</span><code>    Route::put('genres/{genre}', [GenreController::class, 'update']);</code></div>
+<div class="row"><span class="ln">57</span><code>    Route::delete('genres/{genre}', [GenreController::class, 'destroy']);</code></div>
+<div class="row"><span class="ln">58</span><code> </code></div>
+<div class="row"><span class="ln">59</span><code>    <span class="comment">// TRANSACTIONS</span></code></div>
+<div class="row"><span class="ln">60</span><code>    Route::get('transactions', [TransactionController::class, 'index']);</code></div>
+<div class="row"><span class="ln">61</span><code>    Route::get('transactions/{transaction}', [TransactionController::class, 'show']);</code></div>
+<div class="row"><span class="ln">62</span><code>});</code></div>
+<div class="row"><span class="ln">63</span><code> </code></div>
+<div class="row"><span class="ln">64</span><code> </code></div>
+<div class="row"><span class="ln">65</span><code><span class="comment">// ================= CUSTOMER =================</span></code></div>
+<div class="row"><span class="ln">66</span><code> </code></div>
+<div class="row"><span class="ln">67</span><code>Route::middleware(['auth:api', 'role:customer'])-&gt;group(function () {</code></div>
+<div class="row"><span class="ln">68</span><code> </code></div>
+<div class="row"><span class="ln">69</span><code>    Route::get('my/contact-messages', [ContactMessageController::class, 'myMessages']);</code></div>
+<div class="row"><span class="ln">70</span><code> </code></div>
+<div class="row"><span class="ln">71</span><code>    <span class="comment">// CREATE</span></code></div>
+<div class="row"><span class="ln">72</span><code>    Route::post('transactions', [TransactionController::class, 'store']);</code></div>
+<div class="row"><span class="ln">73</span><code> </code></div>
+<div class="row"><span class="ln">74</span><code>    <span class="comment">// SHOW</span></code></div>
+<div class="row"><span class="ln">75</span><code>    Route::get('transactions/{transaction}', [TransactionController::class, 'show']);</code></div>
+<div class="row"><span class="ln">76</span><code>});</code></div>
+<div class="row"><span class="ln">77</span><code> </code></div></div>
+    </div>
+  </div>
+</body>
+</html>

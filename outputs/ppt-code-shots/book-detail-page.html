@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 1366px;
+      height: 768px;
+      overflow: hidden;
+      background: #0b1020;
+      color: #e5e7eb;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 34px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(45, 212, 191, .18), transparent 24%),
+        radial-gradient(circle at 8% 95%, rgba(79, 70, 229, .18), transparent 28%),
+        #0b1020;
+    }
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+      color: #f8fafc;
+    }
+    .path {
+      margin-top: 8px;
+      color: #93c5fd;
+      font-size: 16px;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+    .badge {
+      color: #99f6e4;
+      border: 1px solid rgba(153, 246, 228, .28);
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, .08);
+    }
+    .editor {
+      height: 644px;
+      border: 1px solid rgba(148, 163, 184, .22);
+      background: rgba(15, 23, 42, .96);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .34);
+      overflow: hidden;
+    }
+    .topbar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: #111827;
+      border-bottom: 1px solid rgba(148, 163, 184, .18);
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+    .red { background: #fb7185; }
+    .yellow { background: #f59e0b; }
+    .green { background: #2dd4bf; }
+    .file { margin-left: 10px; color: #cbd5e1; font-family: "Cascadia Code", Consolas, monospace; }
+    .code {
+      padding: 12px 0 18px;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 12.2px;
+      line-height: 1.16;
+      white-space: pre;
+    }
+    .row {
+      display: flex;
+      height: 14px;
+      line-height: 14px;
+    }
+    .ln {
+      width: 58px;
+      padding-right: 16px;
+      text-align: right;
+      color: #64748b;
+      user-select: none;
+      flex: 0 0 auto;
+    }
+    code {
+      color: #dbeafe;
+      flex: 1;
+      line-height: 14px;
+    }
+    .kw { color: #60a5fa; }
+    .str { color: #fca5a5; }
+    .comment { color: #86efac; }
+    .num { color: #fbbf24; }
+    .tag { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>Detail Buku</h1>
+        <div class="path">src/pages/public/Books/show.jsx</div>
+      </div>
+      <div class="badge">Source code BookSales</div>
+    </div>
+    <div class="editor">
+      <div class="topbar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="file">show.jsx</span>
+      </div>
+      <div class="code"><div class="row"><span class="ln">22</span><code>export default function BookDetail() {</code></div>
+<div class="row"><span class="ln">23</span><code>  const { id } = useParams();</code></div>
+<div class="row"><span class="ln">24</span><code>  const navigate = useNavigate();</code></div>
+<div class="row"><span class="ln">25</span><code>  const [book, setBook] = useState(null);</code></div>
+<div class="row"><span class="ln">26</span><code>  const [quantity, setQuantity] = useState(1);</code></div>
+<div class="row"><span class="ln">27</span><code>  const [isLoading, setIsLoading] = useState(true);</code></div>
+<div class="row"><span class="ln">28</span><code>  const [isCheckingOut, setIsCheckingOut] = useState(false);</code></div>
+<div class="row"><span class="ln">29</span><code>  const [message, setMessage] = useState("");</code></div>
+<div class="row"><span class="ln">30</span><code>  const [errorMessage, setErrorMessage] = useState("");</code></div>
+<div class="row"><span class="ln">31</span><code> </code></div>
+<div class="row"><span class="ln">32</span><code>  useEffect(() =&gt; {</code></div>
+<div class="row"><span class="ln">33</span><code>    <span class="comment">// Mengambil detail buku berdasarkan id dari URL.</span></code></div>
+<div class="row"><span class="ln">34</span><code>    <span class="comment">// Jika endpoint detail gagal, fallback mencari buku dari list semua buku.</span></code></div>
+<div class="row"><span class="ln">35</span><code>    const fetchBook = async () =&gt; {</code></div>
+<div class="row"><span class="ln">36</span><code>      try {</code></div>
+<div class="row"><span class="ln">37</span><code>        setIsLoading(true);</code></div>
+<div class="row"><span class="ln">38</span><code>        setErrorMessage("");</code></div>
+<div class="row"><span class="ln">39</span><code> </code></div>
+<div class="row"><span class="ln">40</span><code>        try {</code></div>
+<div class="row"><span class="ln">41</span><code>          const bookData = await getBook(id);</code></div>
+<div class="row"><span class="ln">42</span><code>          setBook(bookData);</code></div>
+<div class="row"><span class="ln">43</span><code>        } catch {</code></div>
+<div class="row"><span class="ln">44</span><code>          const books = await getBooks();</code></div>
+<div class="row"><span class="ln">45</span><code>          setBook(books.find((item) =&gt; String(item.id) === String(id)) ?? null);</code></div>
+<div class="row"><span class="ln">46</span><code>        }</code></div>
+<div class="row"><span class="ln">47</span><code>      } catch (error) {</code></div>
+<div class="row"><span class="ln">48</span><code>        setErrorMessage("Gagal mengambil detail buku.");</code></div>
+<div class="row"><span class="ln">49</span><code>        console.error("Error get book detail:", error.response?.data ?? error.message);</code></div>
+<div class="row"><span class="ln">50</span><code>      } finally {</code></div>
+<div class="row"><span class="ln">51</span><code>        setIsLoading(false);</code></div>
+<div class="row"><span class="ln">52</span><code>      }</code></div>
+<div class="row"><span class="ln">53</span><code>    };</code></div>
+<div class="row"><span class="ln">54</span><code> </code></div>
+<div class="row"><span class="ln">55</span><code>    fetchBook();</code></div>
+<div class="row"><span class="ln">56</span><code>  }, [id]);</code></div>
+<div class="row"><span class="ln">57</span><code> </code></div>
+<div class="row"><span class="ln">58</span><code>  <span class="comment">// Quantity dibatasi oleh stok buku.</span></code></div>
+<div class="row"><span class="ln">59</span><code>  const maxQuantity = Math.max(Number(book?.stock) || 1, 1);</code></div>
+<div class="row"><span class="ln">60</span><code> </code></div>
+<div class="row"><span class="ln">61</span><code>  <span class="comment">// Subtotal otomatis berubah saat harga atau quantity berubah.</span></code></div>
+<div class="row"><span class="ln">62</span><code>  const subtotal = useMemo(</code></div>
+<div class="row"><span class="ln">63</span><code>    () =&gt; Number(book?.price ?? 0) * quantity,</code></div>
+<div class="row"><span class="ln">64</span><code>    [book?.price, quantity]</code></div>
+<div class="row"><span class="ln">65</span><code>  );</code></div>
+<div class="row"><span class="ln">66</span><code> </code></div>
+<div class="row"><span class="ln">67</span><code>  <span class="comment">// Menjaga input quantity tetap valid: minimal 1, maksimal stok.</span></code></div>
+<div class="row"><span class="ln">68</span><code>  const handleQuantityChange = (nextQuantity) =&gt; {</code></div>
+<div class="row"><span class="ln">69</span><code>    setQuantity(Math.min(Math.max(Number(nextQuantity) || 1, 1), maxQuantity));</code></div>
+<div class="row"><span class="ln">70</span><code>  };</code></div>
+<div class="row"><span class="ln">71</span><code> </code></div>
+<div class="row"><span class="ln">72</span><code>  <span class="comment">// Menambahkan buku ke keranjang localStorage.</span></code></div>
+<div class="row"><span class="ln">73</span><code>  const handleAddToCart = () =&gt; {</code></div>
+<div class="row"><span class="ln">74</span><code>    if (!book) return;</code></div>
+<div class="row"><span class="ln">75</span><code> </code></div>
+<div class="row"><span class="ln">76</span><code>    addCartItem(book, quantity);</code></div>
+<div class="row"><span class="ln">77</span><code>    setMessage("Buku sudah masuk keranjang.");</code></div>
+<div class="row"><span class="ln">78</span><code>    setErrorMessage("");</code></div>
+<div class="row"><span class="ln">79</span><code>  };</code></div>
+<div class="row"><span class="ln">80</span><code> </code></div>
+<div class="row"><span class="ln">81</span><code>  <span class="comment">// Membuat transaksi langsung dan redirect ke Midtrans jika backend mengirim redirect_url.</span></code></div>
+<div class="row"><span class="ln">82</span><code>  const handleBuyNow = async () =&gt; {</code></div>
+<div class="row"><span class="ln">83</span><code>    const token = localStorage.getItem("token");</code></div>
+<div class="row"><span class="ln">84</span><code> </code></div></div>
+    </div>
+  </div>
+</body>
+</html>

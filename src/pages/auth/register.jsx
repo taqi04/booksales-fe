@@ -2,17 +2,20 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register } from "../../_services/auth";
 
+// Halaman register dipakai untuk membuat akun customer baru.
 export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Menyimpan perubahan input ke state form.
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((currentForm) => ({ ...currentForm, [name]: value }));
   };
 
+  // Mengirim data register ke backend, lalu arahkan user ke login jika berhasil.
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage("");
